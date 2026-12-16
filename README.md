@@ -1,4 +1,4 @@
-# LAS Recomp(No AVX2) 
+# LASRecomp(No AVX2) 
 
 > [!IMPORTANT]
 > **This project was made almost exclusively with AI.** Nearly all of the code, tooling, reverse engineering and

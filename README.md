@@ -1,4 +1,4 @@
-# LAS Recomp(No AVX2)— AVX1 Compatibility Fork
+# LAS Recomp(No AVX2 Fork) 
 
 > [!IMPORTANT]
 > **This project was made almost exclusively with AI.** Nearly all of the code, tooling, reverse engineering and

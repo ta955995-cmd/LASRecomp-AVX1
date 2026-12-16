@@ -1,4 +1,4 @@
-# LAS Recomp
+# LASAVXTest — AVX1 Compatibility Fork
 
 > [!IMPORTANT]
 > **This project was made almost exclusively with AI.** Nearly all of the code, tooling, reverse engineering and
@@ -8,7 +8,7 @@
 > in the controversy in relation to this project. You may simply ignore this project and its code.
 > As with anything on the internet, you run the code at your own discretion.
 
-**LAS Recomp** is a static recompilation of *The Legend of Zelda: Link's Awakening* (Nintendo Switch, 2019) into a
+**LASAVXTest** is an independent experimental fork of [LASRecomp](https://github.com/peiikai/LASRecomp), focused on running the Windows x86-64 version on processors with AVX1 but without AVX2 or FMA3. It is based on the original project's static recompilation of *The Legend of Zelda: Link's Awakening* (Nintendo Switch, 2019) into a
 native Windows, macOS, Linux, Android and iOS application.
 
 > [!NOTE]
@@ -23,7 +23,7 @@ native Windows, macOS, Linux, Android and iOS application.
 
 ## System requirements
 
-These are the minimums during the beta and may change as development continues.
+These are the current experimental targets for this fork and may change as testing continues. Windows AVX1 compatibility has been tested on an Intel Xeon E3-1230 v2 (Ivy Bridge); other processors have not yet been validated.
 
 **macOS:** any Apple Silicon Mac (M1 or newer) on macOS 15 or newer. Intel Macs aren't supported.
 
@@ -32,7 +32,7 @@ These are the minimums during the beta and may change as development continues.
 | | Minimum |
 |---|---|
 | OS | Windows 10 or 11 (64-bit), or 64-bit Linux from about 2022 or newer (including the Steam Deck) |
-| CPU | x86-64 with AVX2 and FMA: Intel 4th gen (Haswell) or newer, or AMD Ryzen |
+| CPU | x86-64-v2 with AVX1; AVX2 and FMA3 are not required by this fork's Windows build |
 | GPU | Vulkan 1.3 with an up-to-date driver, about as fast as a Switch or faster. For example: NVIDIA GTX 900 series or newer, AMD Radeon RX 400 series or Ryzen integrated graphics or newer, Intel Iris Xe or newer |
 | RAM | 8 GB (16 GB recommended) |
 | Disk | About 12 GB free for setup |
@@ -182,7 +182,7 @@ Python 3.12.
 
 ### Windows
 
-Requirements: Windows 10+ x86-64, a CPU with AVX2 and a GPU with Vulkan 1.3. More detail in
+Requirements: Windows 10+ x86-64, a CPU supporting x86-64-v2 and AVX1 (AVX2 and FMA3 are not required by this fork's Windows build), and a GPU with Vulkan 1.3. More detail in
 [docs/BUILD-windows.md](docs/BUILD-windows.md). Windows on ARM (experimental) builds with the same setup script; see
 that page.
 

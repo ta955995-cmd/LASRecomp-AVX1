@@ -86,8 +86,8 @@ Do not use the upstream Linux, macOS, Android or iOS build guides as instruction
 
 ## Testing your change
 
-- Build cleanly on your platform (`make -j10`). If you touch shared rendering code, say which backend you tested -
-  a Metal change usually needs a Vulkan counterpart and the other way round.
+- Build cleanly on Windows x64 with the MSYS2 UCRT64 toolchain, following [docs/BUILD-windows.md](docs/BUILD-windows.md).
+  If you touch rendering code, state the GPU/driver and Vulkan version used for testing.
 - Test in game, and look at the result: a fix isn't verified until you've seen it work.
 - Scripted test runs: `tools/shot.sh <frame> [seconds]` runs the game with `LARECOMP_*` environment hooks (scripted
   input, warps, seeds, scratch saves via `tools/fresh_save.sh`) and saves a screenshot. Many debug hooks are
@@ -115,7 +115,7 @@ New menu text is written in English. Run `python3 tools/menu_strings.py check` t
 untranslated text shows in English.
 
 `python3 tools/notices.py check` checks that `licenses/` and `THIRD-PARTY-NOTICES.txt` match the component list;
-`python3 tools/notices.py package <file>` checks a built .zip, .dmg, .AppImage or .apk carries the notices.
+`python3 tools/notices.py package <file>` checks that the Windows release ZIP carries the notices.
 
 `python tools/test_save.py` exercises the production save handlers against temporary files, without game data.
 
@@ -152,7 +152,7 @@ reused/compiled counts in the log, and launch the resulting game library.
 
 ## Pull requests
 
-- Target `develop` (or `release/<major>.<minor>` for a hotfix; see "Branches and versions"), not `main`.
+- Target `main`, the maintained branch of this fork, unless the maintainer explicitly requests another target.
 - Keep each pull request focused on one change; small is easier to review.
 - Describe what changed, why, and how you tested it (platform, seeds, screenshots).
 - Don't include personal paths or information in code, comments or commit messages.

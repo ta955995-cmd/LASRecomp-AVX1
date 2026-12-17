@@ -1,8 +1,6 @@
-# LAS Recomp build
-# macOS: Homebrew clang/SDL3/FFmpeg, Metal renderer.
-# Windows: MSYS2 UCRT64 shell (see docs/BUILD-windows.md), clang + Vulkan renderer.
-# Linux: clang + Vulkan renderer, x86-64 or aarch64 (see docs/linux.md).
-# iOS: `make PLATFORM=ios` on a Mac, after `make deps-ios`: Metal renderer, the game code a framework in the app.
+# LAS Recomp AVX1 compatibility fork build.
+# Supported target: Windows x64, MSYS2 UCRT64, Clang + Vulkan (see docs/BUILD-windows.md).
+# The other platform rules retained below are inherited upstream code and are blocked by this fork's platform guard.
 UNAME := $(shell uname -s)
 comma := ,
 ifneq ($(filter MINGW% MSYS% CYGWIN% Windows_NT,$(UNAME) $(OS)),)

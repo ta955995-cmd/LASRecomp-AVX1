@@ -1,58 +1,56 @@
-# One-time setup of a Windows machine for building LARecomp (see docs/BUILD-windows.md).
-# Installs MSYS2 (clang, lld, make, SDL3, FFmpeg, Vulkan loader/headers, shaderc) and Python 3.12, then creates
-# tools/venv (lifter: unicorn, capstone, lz4). Safe to re-run.
-# On Windows on ARM (experimental): MSYS2 CLANGARM64 instead of UCRT64, and an x64 Python 3.12 (unicorn / capstone
-# have no ARM64 Windows wheels; it runs under emulation).
+# One-time setup of the supported Windows x64 build environment (see docs/BUILD-windows.md).
+# Installs MSYS2 UCRT64 and Python 3.12, then creates the Python environments used by the tools.
+# Safe to re-run.
 $ErrorActionPreference = 'Stop'
-$root = Split-Path -Parent $PSScriptRoot
+
+$osArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+if ($osArch -ne 'X64') {
+    throw "This fork supports Windows x64 only. Detected Windows architecture: $osArch."
+}
 
 if (-not (Test-Path C:\msys64\usr\bin\pacman.exe)) {
+    if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+        throw 'Install Microsoft App Installer (winget), then run this script again.'
+    }
     winget install --id MSYS2.MSYS2 -e --accept-source-agreements --accept-package-agreements --silent
 }
-$arm = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -eq 'Arm64'
-$env:MSYSTEM = if ($arm) { 'CLANGARM64' } else { 'UCRT64' }
+
+$env:MSYSTEM = 'UCRT64'
 $env:CHERE_INVOKING = '1'
 $bash = 'C:\msys64\usr\bin\bash.exe'
 & $bash -lc 'pacman -Syuu --noconfirm' | Out-Null
-& $bash -lc 'pacman -Syuu --noconfirm' | Out-Null  # second pass after a core update
-$mp = if ($arm) { 'mingw-w64-clang-aarch64' } else { 'mingw-w64-ucrt-x86_64' }
-# (curl: MSYS2's FFmpeg needs libcurl-4.dll but doesn't depend on curl)
-$pkgs = @('make', 'zip', 'unzip') + (@('clang', 'lld', 'sdl3', 'ffmpeg', 'vulkan-devel', 'shaderc', 'spirv-tools', 'pkgconf',
-        'curl', 'gdb', 'vulkan-memory-allocator', 'vulkan-validation-layers') | ForEach-Object { "$mp-$_" })
-if (-not $arm) { $pkgs += "$mp-nasm" }  # (make deps-windows: FFmpeg's VP9 assembly; ARM64 assembles with clang)
+& $bash -lc 'pacman -Syuu --noconfirm' | Out-Null
+
+$mp = 'mingw-w64-ucrt-x86_64'
+$pkgs = @('git', 'make', 'zip', 'unzip') + (@('clang', 'lld', 'binutils', 'sdl3', 'ffmpeg', 'vulkan-devel', 'shaderc',
+        'spirv-tools', 'pkgconf', 'curl', 'gdb', 'vulkan-memory-allocator', 'vulkan-validation-layers', 'nasm') |
+        ForEach-Object { "$mp-$_" })
 & $bash -lc "pacman -S --needed --noconfirm $($pkgs -join ' ')"
 
-# Python for the tools: the python.org build (prebuilt unicorn / capstone wheels; MSYS2's Python can't build them)
-if ($arm) {
-    # x64 next to any ARM64 3.12 (winget won't install both under one id), from python.org's signed installer
-    $py = "$env:LOCALAPPDATA\Programs\Python\Python312-x64\python.exe"
-    if (-not (Test-Path $py)) {
-        $exe = "$env:TEMP\python-3.12.10-amd64.exe"
-        Invoke-WebRequest https://www.python.org/ftp/python/3.12.10/python-3.12.10-amd64.exe -OutFile $exe
-        if ((Get-AuthenticodeSignature $exe).Status -ne 'Valid') { throw "${exe}: not validly signed" }
-        Start-Process $exe -Wait -ArgumentList '/quiet', 'InstallAllUsers=0', 'PrependPath=0', 'Include_launcher=0',
-            'Include_test=0', "TargetDir=$(Split-Path $py)"
+# Use python.org CPython: the Windows helper builds need native Windows wheels for unicorn / capstone.
+$py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
+if (-not (Test-Path $py)) {
+    if (-not (Get-Command winget.exe -ErrorAction SilentlyContinue)) {
+        throw 'Install Microsoft App Installer (winget) or Python 3.12 x64, then run this script again.'
     }
-} else {
-    $py = "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe"
-    if (-not (Test-Path $py)) {
-        winget install --id Python.Python.3.12 -e --scope user --accept-source-agreements --accept-package-agreements --silent
-    }
+    winget install --id Python.Python.3.12 -e --scope user --accept-source-agreements --accept-package-agreements --silent
 }
+if (-not (Test-Path $py)) {
+    throw "Python 3.12 x64 was not found at $py. Install it from python.org and re-run this script."
+}
+& $py -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version'
 if (-not (Test-Path "$root\tools\venv\Scripts\python.exe")) { & $py -m venv "$root\tools\venv" }
+& "$root\tools\venv\Scripts\python.exe" -m pip install -q --upgrade pip
 & "$root\tools\venv\Scripts\python.exe" -m pip install -q lz4 capstone unicorn
 
-# Randomizer (LAS-Randomizer's own venv, used by the Randomizer tab's seed generator)
+# The vendored randomizer's development/test environment.
 $las = "$root\third_party\LAS-Randomizer"
 if (-not (Test-Path "$las\venv\Scripts\python.exe")) { & $py -m venv "$las\venv" }
 & "$las\venv\Scripts\python.exe" -m pip install -q -r "$las\requirements.txt"
 
-# LF line endings in this clone (the bash tools break with CRLF; Git for Windows defaults to autocrlf=true)
+# Bash tools in this repository require LF line endings.
 git -C $root config core.autocrlf false
 git -C $root config core.eol lf
-if ($arm) {
-    Write-Host 'Done. Build from an MSYS2 CLANGARM64 shell (or put C:\msys64\clangarm64\bin;C:\msys64\usr\bin first on PATH): make -j'
-    Write-Host "Helpers (x64 Python, no py launcher): make rando-helper RANDO_PY=`"$($py -replace '\\', '/')`" (same for gen-helper)"
-} else {
-    Write-Host 'Done. Build from an MSYS2 UCRT64 shell (or put C:\msys64\ucrt64\bin;C:\msys64\usr\bin first on PATH): make -j'
-}
+
+Write-Host 'Setup complete. Open the MSYS2 UCRT64 terminal, enter the repository, and follow docs/BUILD-windows.md.'
+Write-Host 'Supported target: Windows x64, CPU x86-64-v2 + AVX1, Vulkan 1.3.'

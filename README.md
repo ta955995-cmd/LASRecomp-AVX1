@@ -8,6 +8,8 @@
 > in the controversy in relation to this project. You may simply ignore this project and its code.
 > As with anything on the internet, you run the code at your own discretion.
 
+The AVX1 compatibility changes specific to this fork were developed with assistance from **ChatGPT (OpenAI)**. The human maintainer directed, tested and reviewed these changes.
+
 A community-maintained compatibility fork of [LASRecomp](https://github.com/peiikai/LASRecomp), the native static recompilation project for **The Legend of Zelda: Link's Awakening (Nintendo Switch, 2019)**.
 
 This fork adapts the Windows x64 build to run on compatible processors that support **AVX1 but do not support AVX2 or FMA3**. The goal is to make the project usable on older x86-64 hardware while preserving the original game's recompilation approach.
@@ -75,6 +77,19 @@ The main compatibility changes focus on removing the Windows build's dependency 
 - Windows x64 release tested on an Intel Ivy Bridge processor.
 
 The fork retains the original LAS Recomp project as its foundation. For upstream project information, features, credits and development, visit [peiikai/LASRecomp](https://github.com/peiikai/LASRecomp).
+
+## Building from source
+
+This fork retains the upstream Windows build system. To prepare a Windows development environment and install the required tools, follow the [Windows build guide](docs/BUILD-windows.md).
+
+**Important:** build from the AVX1 compatibility branch of this repository, not from the upstream project or a branch that still targets AVX2/FMA3. The fork-specific compatibility changes are located in:
+
+- `Makefile` — generated game-code target flags (`x86-64-v2 + AVX1`).
+- `runtime/simd_fp.h` — software fallback for FMA operations.
+- `runtime/platform/windows.c` — Windows CPU feature detection.
+- `runtime/platform/linux.c` — corresponding Linux CPU feature detection (not a claim of Linux release support).
+
+After setting up the build environment and building the required helpers and dependencies as described in the guide, use `make dist` to package the Windows release ZIP. The resulting package does not include game files; provide your own legally obtained files when running the application.
 
 ## Disclaimer
 

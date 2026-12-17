@@ -35,7 +35,7 @@ Get the latest Windows build from the **[Releases page](https://github.com/ta955
 
 ### Tested hardware
 
-The current Windows AVX1 build was successfully compiled and tested on:
+The published `v0.6.3-avx1` Windows release was successfully compiled and tested on:
 
 - **CPU:** Intel Xeon E3-1230 v2 (Ivy Bridge)
 - **GPU:** NVIDIA GeForce GTX 1650 4 GB

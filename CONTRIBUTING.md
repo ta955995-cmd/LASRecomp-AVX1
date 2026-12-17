@@ -73,8 +73,9 @@ Do not use the upstream Linux, macOS, Android or iOS build guides as instruction
 - `runtime/` - the host side:
   - `kernel.c`, `loader.c`, `services/` - the Switch OS replacement
   - `hle/` - replacements and features (door jumps, keysanity, pots / bushes, souls, warps, input, ...)
-  - `nvn/` - the graphics layer: command recording (`cmdbuf.c`), Metal (`renderer.m`, `metal.m`) and Vulkan
-    (`vulkan/`) backends, the shader translator (`maxwell/translate.c`)
+  - `nvn/` - the inherited graphics layer. This fork supports the Vulkan backend (`vulkan/`) on Windows x64; the
+    Metal sources remain in the tree but are not supported build targets here. Shader translation lives in
+    `maxwell/translate.c`.
   - `ui/` - the ImGui overlay menu and the start screen
 - `tools/rando/` - randomizer tooling around LAS-Randomizer: the headless driver (`las_headless.py`), dungeon room
   shuffle (`dungeon_gen.py`, `room_logic.py`), entrances, pots / bushes / digs, shop, souls, pets.

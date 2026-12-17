@@ -22,7 +22,7 @@
   | How the parts fit together | [docs/architecture.md](docs/architecture.md) |
   | Building | README "Building from source" and [docs/BUILD-windows.md](docs/BUILD-windows.md) (Windows x64 / MSYS2 UCRT64 only) |
   | A crash or hang | the log (`lasrecomp.log` in the data folder): the crash line names the guest address (`main+0x...`). Map it with `tools/sym.py` and read the code there before changing anything. Debug switches: [docs/debug-hooks.md](docs/debug-hooks.md) |
-  | Rendering | `runtime/nvn/cmdbuf.c` (recording), `renderer.m` / `metal.m` (Metal), `vulkan/exec.c` (Vulkan), `maxwell/translate.c` (shaders); per-GPU Vulkan defaults: [docs/vulkan-gpu-defaults.md](docs/vulkan-gpu-defaults.md) |
+  | Rendering | Supported path: Windows x64 Vulkan (`runtime/nvn/vulkan/`, `vulkan/exec.c`); shader translation: `runtime/nvn/maxwell/translate.c`; per-GPU defaults: [docs/vulkan-gpu-defaults.md](docs/vulkan-gpu-defaults.md). Metal sources are inherited and not supported targets of this fork. |
   | Game behaviour or a new feature | `runtime/hle/` and the hooks in `tools/patches.py` and `runtime/hle/hooks.c` |
   | Saves | [docs/save-format.md](docs/save-format.md), `runtime/services/fs.c` |
   | Game addresses | CONTRIBUTING "Project layout" (`runtime/game_addresses/`, `GA(NAME)`, `tools/version_map.py`) |
@@ -52,9 +52,8 @@
     Keep it that way.
   - Run `python tools/test_game_addresses.py` after touching addresses.
 
-- **Both graphics backends.**
-  - A rendering fix on Metal usually needs the Vulkan counterpart, and the other way round. Say in the pull
-    request which backend you tested.
+- **Rendering.**
+  - The supported renderer of this fork is Vulkan on Windows x64. Metal sources remain in the inherited tree but are not supported build targets. For rendering changes, state the GPU, driver and Vulkan version used for testing.
   - Workarounds for one GPU or driver go in the per-GPU defaults in `runtime/nvn/vulkan/exec.c`
     (`vk_exec_init`), keyed by vendor ID. Each one has a `LARECOMP_VK_*` switch to turn it off, a comment saying
     which driver it was tested on, and a row in [docs/vulkan-gpu-defaults.md](docs/vulkan-gpu-defaults.md).

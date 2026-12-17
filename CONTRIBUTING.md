@@ -122,8 +122,8 @@ untranslated text shows in English.
 
 `python tools/test_powerup_music.py` checks power-up music toggles, guest-state preservation and reboot resets without game data.
 
-`third_party/LAS-Randomizer/venv/bin/python tools/test_keysanity_text.py [<romfs>]` checks that keysanity dungeon
-items picked up anywhere, floor key spots included, get a message naming their dungeon.
+`third_party/LAS-Randomizer/venv/Scripts/python.exe tools/test_keysanity_text.py [<romfs>]` checks that keysanity dungeon
+items picked up anywhere, floor key spots included, get a message naming their dungeon on the Windows development environment.
 
 `python tools/test_text_speed.py` checks the Text speed hooks (Normal, Fast, Instant) without game data.
 
@@ -131,9 +131,7 @@ items picked up anywhere, floor key spots included, get a message naming their d
 before 26.1) on synthetic SPIR-V pairs: a vertex, tessellation evaluation or geometry shader with a fragment shader,
 and the cases it must leave alone. It needs a C compiler and SPIRV-Tools.
 
-`clang -O2 -pthread tools/test_soft_tracking.c -o build/test-soft-tracking && build/test-soft-tracking` checks the
-Linux soft page write tracking (mprotect + fault handler) against writer threads and a querying thread. It needs 4K
-pages: Linux, or macOS with `-arch x86_64` (Rosetta).
+The soft page write tracking test (`tools/test_soft_tracking.c`) targets the inherited Linux/macOS implementations. It is not part of this fork's supported Windows x64 test suite.
 
 Build-cache regression tests use synthetic inputs and the production scheduler:
 `python tools/test_build_cache.py` and `python tools/test_gamebuild_resume.py`.

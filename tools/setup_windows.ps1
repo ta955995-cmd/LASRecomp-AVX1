@@ -44,9 +44,12 @@ if (-not (Test-Path $py)) {
 if (-not (Test-Path $py)) {
     throw "Python 3.12 x64 was not found at $py. Install it from python.org and re-run this script."
 }
-& $py -c 'import sys; assert sys.version_info[:2] == (3, 12), sys.version'
+& $py -c 'import struct, sys; assert sys.version_info[:2] == (3, 12) and struct.calcsize("P") == 8, (sys.version, struct.calcsize("P") * 8)'
 if ($LASTEXITCODE -ne 0) { throw 'Python 3.12 x64 could not be started.' }
-if (-not (Test-Path "$root\tools\venv\Scripts\python.exe")) { & $py -m venv "$root\tools\venv"; if ($LASTEXITCODE -ne 0) { throw 'Could not create tools/venv.' } }
+if (-not (Test-Path "$root\tools\venv\Scripts\python.exe")) {
+    & $py -m venv "$root\tools\venv"
+    if ($LASTEXITCODE -ne 0) { throw 'Could not create tools/venv.' }
+}
 & "$root\tools\venv\Scripts\python.exe" -m pip install -q --upgrade pip
 if ($LASTEXITCODE -ne 0) { throw 'Could not upgrade pip in tools/venv.' }
 & "$root\tools\venv\Scripts\python.exe" -m pip install -q lz4 capstone unicorn
@@ -54,14 +57,18 @@ if ($LASTEXITCODE -ne 0) { throw 'Could not install the Python tool dependencies
 
 # The vendored randomizer's development/test environment.
 $las = "$root\third_party\LAS-Randomizer"
-if (-not (Test-Path "$las\venv\Scripts\python.exe")) { & $py -m venv "$las\venv" }
+if (-not (Test-Path "$las\venv\Scripts\python.exe")) {
+    & $py -m venv "$las\venv"
+    if ($LASTEXITCODE -ne 0) { throw "Could not create the randomizer virtual environment." }
+}
 & "$las\venv\Scripts\python.exe" -m pip install -q -r "$las\requirements.txt"
 if ($LASTEXITCODE -ne 0) { throw 'Could not install the randomizer Python dependencies.' }
 
 # Bash tools in this repository require LF line endings.
 git -C $root config core.autocrlf false
+if ($LASTEXITCODE -ne 0) { throw 'Could not disable Git CRLF conversion.' }
 git -C $root config core.eol lf
-if ($LASTEXITCODE -ne 0) { throw 'Could not configure Git line endings.' }
+if ($LASTEXITCODE -ne 0) { throw 'Could not set Git LF line endings.' }
 
 Write-Host 'Setup complete. Open the MSYS2 UCRT64 terminal, enter the repository, and follow docs/BUILD-windows.md.'
 Write-Host 'Supported target: Windows x64, CPU x86-64-v2 + AVX1, Vulkan 1.3.'

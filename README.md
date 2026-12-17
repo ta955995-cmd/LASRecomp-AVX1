@@ -41,6 +41,7 @@ The current Windows AVX1 build was successfully compiled and tested on:
 - **GPU:** NVIDIA GeForce GTX 1650 4 GB
 - **RAM:** 16 GB DDR3
 - **OS:** Windows 11 x64
+<img width="1920" height="1080" alt="{7DB35E68-E3D1-4587-B5EC-DBBD163B94AF}" src="https://github.com/user-attachments/assets/602c3547-8a22-4d2e-9c9f-de616bfdb2c3" />
 
 Other processors may be compatible if they meet the instruction-set requirements above, but they have not necessarily been tested. Performance will vary depending on the CPU and GPU.
 

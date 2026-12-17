@@ -17,7 +17,7 @@ This fork adapts the Windows x64 build to use an **x86-64-v2 + AVX1** instructio
 
 ## Download
 
-Get the latest Windows build from the **[Releases page](https://github.com/ta955995-cmd/LASRecomp-NoAVX2/releases/latest)**.
+Get the latest Windows build from the **[Releases page](https://github.com/ta955995-cmd/LASRecomp-NoAVX2/releases/latest)**. Linux x86-64 builds are experimental and will be provided as GitHub Actions artifacts while compatibility is being validated.
 
 
 ## Compatibility and system requirements
@@ -50,12 +50,12 @@ Other processors may be compatible if they meet the instruction-set requirements
 | Platform | Status |
 |---|---|
 | Windows x64 | **Supported by this fork** |
-| Linux | Not supported by this fork; no build provided |
+| Linux x86-64 | **Experimental**; AppImage build validation in progress |
 | macOS | Not supported by this fork; no build provided |
 | Android | Not supported by this fork; no build provided |
 | iOS | Not supported by this fork; no build provided |
 
-This fork's published binaries are for **Windows x64 only**. Do not assume that upstream platform support also applies to this fork.
+The stable published release remains **Windows x64**. Linux x86-64 is being re-enabled experimentally; it is not yet a supported or hardware-validated release.
 
 ## Installation
 

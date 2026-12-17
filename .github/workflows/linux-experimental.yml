@@ -1,0 +1,59 @@
+name: Linux AVX1 Experimental Build
+
+on:
+  push:
+    branches: [linux-experimental]
+    paths:
+      - 'Makefile'
+      - 'runtime/**'
+      - 'tools/**'
+      - 'third_party/**'
+      - 'docs/linux.md'
+      - '.github/workflows/linux-experimental.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Makefile'
+      - 'runtime/**'
+      - 'tools/**'
+      - 'third_party/**'
+      - 'docs/linux.md'
+      - '.github/workflows/linux-experimental.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: linux-avx1-experimental
+  cancel-in-progress: false
+
+jobs:
+  linux-x86_64:
+    name: Build Linux x86-64 AVX1 AppImage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Install build container runtime
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y podman
+
+      - name: Build experimental AppImage
+        run: |
+          set -euo pipefail
+          make appimage ARCH=x86_64
+          test -s build/dist/*-linux-x86_64.AppImage
+          file build/dist/*-linux-x86_64.AppImage
+          sha256sum build/dist/*-linux-x86_64.AppImage
+
+      - name: Upload experimental AppImage
+        uses: actions/upload-artifact@v4
+        with:
+          name: LAS-Recomp-linux-x86_64-AVX1-experimental
+          path: build/dist/*-linux-x86_64.AppImage
+          if-no-files-found: error
+          compression-level: 0

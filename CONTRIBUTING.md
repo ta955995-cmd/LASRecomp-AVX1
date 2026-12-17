@@ -1,4 +1,4 @@
-# Contributing to LAS Recomp
+# Contributing to LAS Recomp AVX1 Compatibility Fork
 
 Thanks for wanting to help! Bug reports, randomizer logic fixes, testing on different hardware and code
 contributions are all welcome.
@@ -23,9 +23,9 @@ Pull requests that include Nintendo files can't be merged. Screenshots and short
 
 ## Reporting bugs
 
-Report bugs as a [GitHub issue](https://github.com/peiikai/LASRecomp/issues). Please include:
+Report bugs as a [GitHub issue](https://github.com/ta955995-cmd/LASRecomp-NoAVX2/issues). Please include:
 
-- your platform (macOS / Windows / Linux / Android / iPhone / iPad), hardware (CPU, GPU) and window size / aspect ratio
+- Windows version and architecture (Windows x64), CPU, GPU, graphics driver and window size / aspect ratio
 - what you did, what happened, and what you expected
 - for randomizer problems: the **seed ID** (Randomizer, the seed's Copy seed ID), the settings, and where you got stuck
   (area / room, which items you had). A seed ID reproduces the exact seed on the same LAS Recomp version.
@@ -35,32 +35,19 @@ Report bugs as a [GitHub issue](https://github.com/peiikai/LASRecomp/issues). Pl
 
 ## Branches and versions
 
-`main` holds the last release and isn't where development happens, so don't base your work on it.
+`main` is the maintained branch of this fork. Base contributions on the current `main` and open pull requests against it unless the maintainer explicitly requests another target branch.
 
-- `develop`: where new work lands, for the next version. Base your branch on it and open your pull request against it.
-- `release/<major>.<minor>` (for example `release/0.6`): fixes for a released version only. Base a fix on it when it
-  should ship in the next hotfix of that version; maintainers carry it forward into `develop`.
+Use a focused branch name such as `fix/<name>`, `feature/<name>`, `docs/<name>`, `ci/<name>` or `chore/<name>`. Keep unrelated changes separate.
 
-Name your branch `type/short-name`, with the issue number when there is one:
-
-- `fix/784-swamp-rock` for a bug fix
-- `feature/weather-hazards` for something new
-- `docs/...`, `ci/...` or `chore/...` for documentation, CI and housekeeping
-
-Releases are tagged with [semantic versions](https://semver.org): `v0.6.0` is Beta 6 and `v0.6.1` its first hotfix
-(the start screen shows them as Beta 6 and Beta 6.1). `v1.0.0` will be the first full release.
-
-Before you start, and again before opening the pull request, compare your change with what's already on your base
-branch: it moves quickly, and the fix or feature you have in mind may already be there or in progress. Rebase onto it
-if it has moved since you branched.
+Before opening a pull request, compare your changes with the current `main` because the fork may have received updates while you were working.
 
 ## Building
 
-See the README's "Building from source" for macOS, [docs/BUILD-windows.md](docs/BUILD-windows.md) for Windows,
-[docs/linux.md](docs/linux.md) for Linux and [docs/android.md](docs/android.md) for Android.
-In short: set up your own game files (v1.0.0, v1.0.1 or v1.1.0) on the start screen, `make gen` once to recompile the game code from
-them, then `make -j10`. The randomizer needs its Python environment in
-`third_party/LAS-Randomizer/venv`.
+This fork supports source builds on **Windows x64 only**, using the MSYS2 UCRT64 x86_64 toolchain. Follow [docs/BUILD-windows.md](docs/BUILD-windows.md) from a clean checkout.
+
+For a quick application compile, run `make -j"$(nproc)" build/lasrecomp.exe` in the MSYS2 UCRT64 terminal. To produce the self-contained player ZIP, complete the dependency, helper and Zig setup steps in the build guide, then run `make dist`.
+
+Do not use the upstream Linux, macOS, Android or iOS build guides as instructions for this fork. Those platform paths are outside its supported build scope.
 
 ## More documentation
 

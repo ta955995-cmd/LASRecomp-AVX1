@@ -13,6 +13,18 @@ else
 PLATFORM ?= macos
 endif
 
+# This fork publishes and supports only the Windows x64 build through MSYS2 UCRT64.
+ifeq ($(PLATFORM),windows)
+ifneq ($(strip $(MSYSTEM)),)
+ifneq ($(MSYSTEM),UCRT64)
+$(error This fork's Windows build requires the MSYS2 UCRT64 x86_64 environment)
+endif
+endif
+ifneq ($(filter arm64 aarch64,$(MSYSTEM_CARCH) $(shell uname -m)),)
+$(error This fork's Windows build supports x86_64 only; ARM64 is not supported)
+endif
+endif
+
 # iOS: the same generated code with the moving guest window (DYN_BASE=1 below: an iOS process has 58 GB of address
 # space, but the kernel's reserves cut it into a few free gaps that move with every launch - runtime/rt.h packs the
 # layout into 5.25 GB, runtime/platform/ios.c finds the gap), its own build dir; static SDL3 / FFmpeg from

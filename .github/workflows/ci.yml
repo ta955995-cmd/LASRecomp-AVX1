@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: windows-x64-ci-\${{ github.ref }}
+  group: windows-x64-ci-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -153,19 +153,19 @@ jobs:
       - name: Install Python dependency for generator regression
         shell: pwsh
         run: |
-          & '\${{ steps.py.outputs.python-path }}' -m pip install -q unicorn==2.1.4
+          & '${{ steps.py.outputs.python-path }}' -m pip install -q unicorn==2.1.4
 
       - name: Unicorn longjmp regression
         shell: pwsh
         run: |
-          & '\${{ steps.py.outputs.python-path }}' tools/test_win_longjmp.py
+          & '${{ steps.py.outputs.python-path }}' tools/test_win_longjmp.py
 
       - name: Build LGPL FFmpeg dependencies
         run: make deps-windows
 
       - name: Build standalone generator helpers
         run: |
-          PY=$(cygpath -u '\${{ steps.py.outputs.python-path }}')
+          PY=$(cygpath -u '${{ steps.py.outputs.python-path }}')
           make rando-helper RANDO_PY="$PY" && make gen-helper RANDO_PY="$PY"
 
       - name: Fetch pinned x64 Zig compiler
@@ -176,7 +176,7 @@ jobs:
 
       - name: Verify third-party notices in release ZIP
         run: |
-          PY=$(cygpath -u '\${{ steps.py.outputs.python-path }}')
+          PY=$(cygpath -u '${{ steps.py.outputs.python-path }}')
           "$PY" tools/notices.py check
           "$PY" tools/notices.py package build/dist/*.zip
 

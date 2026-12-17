@@ -24,8 +24,9 @@ endif
 ifneq ($(MSYSTEM),UCRT64)
 $(error This fork requires the MSYS2 UCRT64 environment; detected MSYSTEM='$(MSYSTEM)')
 endif
-ifneq ($(MSYSTEM_CARCH),x86_64)
-$(error This fork requires the MSYS2 UCRT64 x86_64 architecture; detected MSYSTEM_CARCH='$(MSYSTEM_CARCH)')
+WINDOWS_ARCH := $(or $(MSYSTEM_CARCH),$(shell uname -m))
+ifneq ($(WINDOWS_ARCH),x86_64)
+$(error This fork requires the MSYS2 UCRT64 x86_64 architecture; detected '$(WINDOWS_ARCH)')
 endif
 
 # iOS: the same generated code with the moving guest window (DYN_BASE=1 below: an iOS process has 58 GB of address

@@ -1,3 +1,5 @@
+> **Fork scope:** This document describes the inherited upstream iOS port. The LASRecomp-NoAVX2 fork currently supports and publishes **Windows x64 only**. iOS builds and kits are not maintained or validated here; no iOS package is provided by this fork.
+
 # iPhone and iPad
 
 ## For players

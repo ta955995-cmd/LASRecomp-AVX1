@@ -7,7 +7,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
-if [[ "\${MSYSTEM:-}" != UCRT64 || "\${MSYSTEM_CARCH:-}" != x86_64 ]]; then
+if [[ "${MSYSTEM:-}" != UCRT64 || "${MSYSTEM_CARCH:-}" != x86_64 ]]; then
     echo "Run make deps-windows from the MSYS2 UCRT64 x86_64 shell." >&2
     exit 1
 fi
@@ -42,7 +42,7 @@ if [ ! -f "$P/lib/libavcodec.dll.a" ]; then
     cp -R "$S/ffmpeg-root$NEUTRAL"/. "$P"/
     sed -i "s|$NEUTRAL|$P|g" "$P"/lib/pkgconfig/lib{avformat,avcodec,avutil,swscale}.pc
 fi
-if [ "\${CI:-}" != true ]; then
+if [ "${CI:-}" != true ]; then
     for f in "$P"/bin/*.dll; do
         ! grep -qaiF -e "$PWD" -e "$(cygpath -m "$PWD")" -e "$(cygpath -w "$PWD")" "$f" || { echo "$f holds a path of this machine"; exit 1; }
     done

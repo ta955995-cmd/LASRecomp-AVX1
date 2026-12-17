@@ -1,6 +1,14 @@
 # LAS Recomp — AVX1 Compatibility Fork
 
-A community-maintained compatibility fork of [LAS Recomp](https://github.com/peiikai/LASRecomp), the native static recompilation project for **The Legend of Zelda: Link's Awakening (Nintendo Switch, 2019)**.
+> [!IMPORTANT]
+> **This project was made almost exclusively with AI.** Nearly all of the code, tooling, reverse engineering and
+> documentation in this repository was written by and will be maintained by an AI (Anthropic's Claude, through Claude Code),
+> directed, tested and reviewed by a human. As a huge fan of this game, I made this for myself. Sharing it is a courtesy.
+> If you don't agree with the use of AI or don't trust code written by AI, that is your right, but I'm not interested
+> in the controversy in relation to this project. You may simply ignore this project and its code.
+> As with anything on the internet, you run the code at your own discretion.
+
+A community-maintained compatibility fork of [LASRecomp](https://github.com/peiikai/LASRecomp), the native static recompilation project for **The Legend of Zelda: Link's Awakening (Nintendo Switch, 2019)**.
 
 This fork adapts the Windows x64 build to run on compatible processors that support **AVX1 but do not support AVX2 or FMA3**. The goal is to make the project usable on older x86-64 hardware while preserving the original game's recompilation approach.
 

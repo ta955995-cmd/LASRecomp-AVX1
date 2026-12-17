@@ -7,7 +7,8 @@ VER=0.17.0
 case "$(uname -s)" in Darwin) OS=macos;; Linux) OS=linux;; *) OS=windows;; esac
 
 if [ "$OS" = windows ]; then
-    if [[ "${MSYSTEM:-}" != UCRT64 || "${MSYSTEM_CARCH:-}" != x86_64 ]]; then
+    MSYS_ARCH="${MSYSTEM_CARCH:-$(uname -m)}"
+    if [[ "${MSYSTEM:-}" != UCRT64 || "$MSYS_ARCH" != x86_64 ]]; then
         echo "Run tools/fetch_zig.sh from the MSYS2 UCRT64 x86_64 shell." >&2
         exit 1
     fi

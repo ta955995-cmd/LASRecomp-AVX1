@@ -10,6 +10,15 @@ on:
       - 'third_party/**'
       - 'docs/linux.md'
       - '.github/workflows/linux-experimental.yml'
+  pull_request:
+    branches: [main]
+    paths:
+      - 'Makefile'
+      - 'runtime/**'
+      - 'tools/**'
+      - 'third_party/**'
+      - 'docs/linux.md'
+      - '.github/workflows/linux-experimental.yml'
   workflow_dispatch:
 
 permissions:

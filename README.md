@@ -3,12 +3,11 @@
 > [!IMPORTANT]
 > **This project was made almost exclusively with AI.** Nearly all of the code, tooling, reverse engineering and
 > documentation in this repository was written by and will be maintained by an AI (Anthropic's Claude, through Claude Code),
-> directed, tested and reviewed by a human. As a huge fan of this game, I made this for myself. Sharing it is a courtesy.
-> If you don't agree with the use of AI or don't trust code written by AI, that is your right, but I'm not interested
-> in the controversy in relation to this project. You may simply ignore this project and its code.
+> directed, tested and reviewed by a human. As a huge fan of this game, I made this for myself.
+> If you don't agree with the use of AI or don't trust code written by AI, that is your right. You may simply ignore this project and its code. 
 > As with anything on the internet, you run the code at your own discretion.
+> The AVX1 compatibility changes specific to this fork were developed with assistance from **ChatGPT (OpenAI)**. The human maintainer directed, tested and reviewed these changes.
 
-The AVX1 compatibility changes specific to this fork were developed with assistance from **ChatGPT (OpenAI)**. The human maintainer directed, tested and reviewed these changes.
 
 A community-maintained compatibility fork of [LASRecomp](https://github.com/peiikai/LASRecomp), the native static recompilation project for **The Legend of Zelda: Link's Awakening (Nintendo Switch, 2019)**.
 

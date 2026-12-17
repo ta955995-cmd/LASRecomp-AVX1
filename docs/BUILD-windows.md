@@ -47,6 +47,15 @@ make -j"$(nproc)" build/lasrecomp.exe
 
 This development executable uses the libraries installed in MSYS2 and should be run from the same UCRT64 environment so those DLLs are available.
 
+To run a source build with your own game files, prepare the generator and the compiler used by the start screen before launching:
+
+```bash
+tools/fetch_zig.sh
+make gen-helper rando-helper
+```
+
+These helpers are built for the current Windows x64 host. You still do not need to run `make gen`: game-code generation is started by the launcher from the player's own selected files.
+
 To compile only the runtime objects as a quick compiler check:
 
 \`\`\`bash

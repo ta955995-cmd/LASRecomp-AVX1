@@ -1,3 +1,5 @@
+> **Fork scope:** This document describes the inherited upstream Android port. The LASRecomp-NoAVX2 fork currently supports and publishes **Windows x64 only**. Android builds are not maintained or validated here; no Android APK is provided by this fork.
+
 # Android
 
 The Android port is coming in pieces, from [mamcjr's LASRecompAndroid](https://github.com/mamcjr/LASRecompAndroid)

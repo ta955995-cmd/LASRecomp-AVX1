@@ -11,7 +11,7 @@
 
 A community-maintained compatibility fork of [LASRecomp](https://github.com/peiikai/LASRecomp), the native static recompilation project for **The Legend of Zelda: Link's Awakening (Nintendo Switch, 2019)**.
 
-This fork adapts the Windows x64 build to run on compatible processors that support **AVX1 but do not support AVX2 or FMA3**. The goal is to make the project usable on older x86-64 hardware while preserving the original game's recompilation approach.
+This fork adapts the Windows x64 build to use an **x86-64-v2 + AVX1** instruction baseline. **AVX2 and FMA3 are not required**; newer processors that support those extensions remain compatible. The goal is to make the project usable on older x86-64 hardware while preserving the original game's recompilation approach.
 
 > **This is an independent fork, not an official release of the upstream LAS Recomp project.**
 
@@ -31,7 +31,7 @@ Get the latest Windows build from the **[Releases page](https://github.com/ta955
 | GPU | Vulkan 1.3-compatible GPU and up-to-date graphics driver |
 | RAM | 16 GB in the tested configuration |
 
-**Important CPU note:** AVX1 support alone is not the only CPU requirement. The processor must also support the x86-64-v2 instruction-set baseline. Processors without AVX2 and FMA3 can be compatible, provided they meet these requirements.
+**Important CPU note:** the processor must support both the x86-64-v2 instruction-set baseline and AVX1. AVX2 and FMA3 are optional; the fork uses a software FMA fallback when hardware FMA3 is unavailable.
 
 ### Tested hardware
 
@@ -50,10 +50,10 @@ Other processors may be compatible if they meet the instruction-set requirements
 | Platform | Status |
 |---|---|
 | Windows x64 | **Supported by this fork** |
-| Linux | Not tested or supported |
-| macOS | Not tested or supported |
-| Android | No build provided |
-| iOS | No build provided |
+| Linux | Not supported by this fork; no build provided |
+| macOS | Not supported by this fork; no build provided |
+| Android | Not supported by this fork; no build provided |
+| iOS | Not supported by this fork; no build provided |
 
 This fork's published binaries are for **Windows x64 only**. Do not assume that upstream platform support also applies to this fork.
 
@@ -79,16 +79,11 @@ The fork retains the original LAS Recomp project as its foundation. For upstream
 
 ## Building from source
 
-This fork retains the upstream Windows build system. To prepare a Windows development environment and install the required tools, follow the [Windows build guide](docs/BUILD-windows.md).
+The supported source-build target of this fork is **Windows x64 only**. Use the repository's `main` branch and follow the [Windows x64 build guide](docs/BUILD-windows.md). The guide installs the required MSYS2 UCRT64 toolchain and Python environment.
 
-**Important:** build from the AVX1 compatibility branch of this repository, not from the upstream project or a branch that still targets AVX2/FMA3. The fork-specific compatibility changes are located in:
+For a quick development compile, run `make -j"$(nproc)" build/lasrecomp.exe` from the MSYS2 UCRT64 terminal. To create the self-contained Windows ZIP distributed to players, follow the complete packaging sequence in the guide (`make deps-windows`, the helper builds, `tools/fetch_zig.sh` and `make dist`).
 
-- `Makefile` — generated game-code target flags (`x86-64-v2 + AVX1`).
-- `runtime/simd_fp.h` — software fallback for FMA operations.
-- `runtime/platform/windows.c` — Windows CPU feature detection.
-- `runtime/platform/linux.c` — corresponding Linux CPU feature detection (not a claim of Linux release support).
-
-After setting up the build environment and building the required helpers and dependencies as described in the guide, use `make dist` to package the Windows release ZIP. The resulting package does not include game files; provide your own legally obtained files when running the application.
+The release package contains the application and the tools needed to compile game code on the player's computer. It does not contain game files or generated game code. Do not run `make gen` unless you intentionally want to generate code from your own extracted game files for a local development build.
 
 ## Legal
 

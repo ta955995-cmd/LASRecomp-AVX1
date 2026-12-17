@@ -91,6 +91,20 @@ This fork retains the upstream Windows build system. To prepare a Windows develo
 
 After setting up the build environment and building the required helpers and dependencies as described in the guide, use `make dist` to package the Windows release ZIP. The resulting package does not include game files; provide your own legally obtained files when running the application.
 
+## Legal
+
+LAS Recomp is a fan project. It is not affiliated with, endorsed by or sponsored by Nintendo. *The Legend of Zelda*
+and *Link's Awakening* are trademarks of Nintendo. No game files, game code, assets or fonts are included - not in
+this repository and not in release builds. You must provide your own legally obtained copy of the game files to play.
+
+## License
+
+LAS Recomp's own code (the recompiler tools, the runtime, the randomizer additions) is open source under the
+[MIT License](LICENSE). Third-party components keep their own licenses: LAS-Randomizer (MIT), ported audio renderer code (MIT, see `third_party/`), Dear ImGui (MIT),
+Vulkan Memory Allocator (MIT), SMAA (MIT), AMD FSR 1 (MIT), the Baloo 2 and BIZ UDPGothic fonts (SIL OFL 1.1), the DejaVu Sans font (Bitstream Vera / DejaVu license), SDL 3 (zlib), FFmpeg (LGPL 2.1+), and other bundled components retain their respective licenses.
+
+The Windows release package includes a `THIRD-PARTY-NOTICES.txt` file containing notices and license texts for bundled third-party software. The license covers LAS Recomp's code only - it grants nothing for Nintendo's game, which you must supply yourself.
+
 ## Disclaimer
 
 This is an independent, community-maintained compatibility fork. It is not affiliated with or endorsed by Nintendo or the original LAS Recomp maintainers. *The Legend of Zelda* is a trademark of Nintendo. You are responsible for obtaining and using your own game files legally.

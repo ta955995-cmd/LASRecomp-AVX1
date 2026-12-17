@@ -40,7 +40,7 @@
 
 - **Fix the cause, not the symptom.**
   - Before changing code, find why it happens: the faulting instruction, the value that went wrong and who wrote
-    it, and the NVN / Metal / Vulkan rule the host gets wrong. Fix that place.
+    it, and the NVN / Vulkan rule the Windows host gets wrong. Fix that place.
   - A stub, a skipped call, a clamp, a retry or a longer timeout is a workaround. Use one only when the cause is
     known and can't be fixed where it lies (usually the game's own code). Say so in a comment.
   - Patch the game's own code minimally rather than replacing whole systems.

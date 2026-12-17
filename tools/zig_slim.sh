@@ -3,7 +3,8 @@
 # Its runtime libraries are compiled ahead of time, so players do not build the MinGW runtime on first launch.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-if [[ "${MSYSTEM:-}" != UCRT64 || "${MSYSTEM_CARCH:-}" != x86_64 ]]; then
+MSYS_ARCH="${MSYSTEM_CARCH:-$(uname -m)}"
+if [[ "${MSYSTEM:-}" != UCRT64 || "$MSYS_ARCH" != x86_64 ]]; then
     echo "Run tools/zig_slim.sh from the MSYS2 UCRT64 x86_64 shell." >&2
     exit 1
 fi

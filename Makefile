@@ -13,16 +13,19 @@ else
 PLATFORM ?= macos
 endif
 
-# This fork publishes and supports only the Windows x64 build through MSYS2 UCRT64.
-ifeq ($(PLATFORM),windows)
-ifneq ($(strip $(MSYSTEM)),)
+# This fork supports only Windows x64, built from the MSYS2 UCRT64 x86_64 environment.
+WINDOWS_HOST := $(filter MINGW% MSYS% CYGWIN% Windows_NT,$(UNAME) $(OS))
+ifneq ($(PLATFORM),windows)
+$(error This fork supports Windows x64 only; unsupported platform '$(PLATFORM)')
+endif
+ifeq ($(strip $(WINDOWS_HOST)),)
+$(error Build this fork on Windows x64 using the MSYS2 UCRT64 shell)
+endif
 ifneq ($(MSYSTEM),UCRT64)
-$(error This fork's Windows build requires the MSYS2 UCRT64 x86_64 environment)
+$(error This fork requires the MSYS2 UCRT64 environment; detected MSYSTEM='$(MSYSTEM)')
 endif
-endif
-ifneq ($(filter arm64 aarch64,$(MSYSTEM_CARCH) $(shell uname -m)),)
-$(error This fork's Windows build supports x86_64 only; ARM64 is not supported)
-endif
+ifneq ($(MSYSTEM_CARCH),x86_64)
+$(error This fork requires the MSYS2 UCRT64 x86_64 architecture; detected MSYSTEM_CARCH='$(MSYSTEM_CARCH)')
 endif
 
 # iOS: the same generated code with the moving guest window (DYN_BASE=1 below: an iOS process has 58 GB of address

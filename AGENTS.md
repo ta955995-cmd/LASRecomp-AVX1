@@ -4,8 +4,7 @@
   - `tools/gen.py` turns the game's executables into C, which is built on the player's machine from their own
     extracted game files.
   - A host stands in for the Switch OS and services (`runtime/kernel.c`, `loader.c`, `services/`).
-  - The game's NVN graphics are drawn with Metal on macOS, iPhone and iPad, and Vulkan on Windows, Linux and
-    Android (`runtime/nvn/`).
+  - This fork's supported host is Windows x64 and its supported renderer is Vulkan (`runtime/nvn/vulkan/`). Other platform backends remain in the inherited source tree but are not supported build targets of this fork.
   - The randomizer and most features live in `runtime/hle/`, `runtime/ui/` and `tools/rando/`.
   - [README.md](README.md) is the player-facing page. [CONTRIBUTING.md](CONTRIBUTING.md) has the layout, building,
     tests and pull request rules.
@@ -21,7 +20,7 @@
   | Task | Read first |
   |---|---|
   | How the parts fit together | [docs/architecture.md](docs/architecture.md) |
-  | Building | README "Building from source", [docs/BUILD-windows.md](docs/BUILD-windows.md), [docs/linux.md](docs/linux.md), [docs/android.md](docs/android.md) |
+  | Building | README "Building from source" and [docs/BUILD-windows.md](docs/BUILD-windows.md) (Windows x64 / MSYS2 UCRT64 only) |
   | A crash or hang | the log (`lasrecomp.log` in the data folder): the crash line names the guest address (`main+0x...`). Map it with `tools/sym.py` and read the code there before changing anything. Debug switches: [docs/debug-hooks.md](docs/debug-hooks.md) |
   | Rendering | `runtime/nvn/cmdbuf.c` (recording), `renderer.m` / `metal.m` (Metal), `vulkan/exec.c` (Vulkan), `maxwell/translate.c` (shaders); per-GPU Vulkan defaults: [docs/vulkan-gpu-defaults.md](docs/vulkan-gpu-defaults.md) |
   | Game behaviour or a new feature | `runtime/hle/` and the hooks in `tools/patches.py` and `runtime/hle/hooks.c` |
@@ -63,9 +62,7 @@
   - Workarounds for one GPU or driver go in the per-GPU defaults in `runtime/nvn/vulkan/exec.c`
     (`vk_exec_init`), keyed by vendor ID. Each one has a `LARECOMP_VK_*` switch to turn it off, a comment saying
     which driver it was tested on, and a row in [docs/vulkan-gpu-defaults.md](docs/vulkan-gpu-defaults.md).
-  - macOS is Metal only. Don't add a MoltenVK path.
-  - Minimums: macOS 15 on Apple Silicon; Windows and Linux with Vulkan 1.3; x86 CPUs with AVX2 and FMA; iOS 16.4;
-    Android 11 (arm64).
+  - Runtime minimums for this fork: Windows 10/11 x64, a CPU with the x86-64-v2 baseline plus AVX1, and a Vulkan 1.3-capable GPU/driver. AVX2 and FMA3 are not required. Do not claim support for Linux, macOS, Android or iOS.
 
 - **Testing.**
   - A fix is verified only when you've seen it work in game. A clean build or a quiet log is not enough.

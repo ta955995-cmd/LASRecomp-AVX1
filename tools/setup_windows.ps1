@@ -2,6 +2,7 @@
 # Installs MSYS2 UCRT64 and Python 3.12, then creates the Python environments used by the tools.
 # Safe to re-run.
 $ErrorActionPreference = 'Stop'
+$root = Split-Path -Parent $PSScriptRoot
 
 $osArch = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
 if ($osArch -ne 'X64') {

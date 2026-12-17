@@ -1,3 +1,5 @@
+> **Fork scope:** This document describes the inherited upstream Linux port. The LASRecomp-NoAVX2 fork currently supports and publishes **Windows x64 only**. Linux builds are not maintained or validated here; do not use this page as a supported build procedure for this fork.
+
 # LAS Recomp on Linux (x86-64, aarch64)
 
 Status: builds and runs the game on Vulkan (with your own game files) on x86-64, checked before

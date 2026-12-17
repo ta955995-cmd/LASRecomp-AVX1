@@ -19,7 +19,6 @@ This fork adapts the Windows x64 build to run on compatible processors that supp
 
 Get the latest Windows build from the **[Releases page](https://github.com/ta955995-cmd/LASRecomp-NoAVX2/releases/latest)**.
 
-The current release is **LAS Recomp AVX1 v0.6.3 — Windows x64**.
 
 ## Compatibility and system requirements
 

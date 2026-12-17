@@ -1,4 +1,4 @@
-> **Fork scope:** This document describes the inherited upstream Linux port. The LASRecomp-NoAVX2 fork currently supports and publishes **Windows x64 only**. Linux builds are not maintained or validated here; do not use this page as a supported build procedure for this fork.
+ > **Fork scope:** Linux x86-64 is being re-enabled experimentally in this fork. The build targets x86-64-v2 + AVX1; AVX2 and FMA3 are not required. The AppImage pipeline is not yet considered hardware-validated.
 
 # LAS Recomp on Linux (x86-64, aarch64)
 
@@ -14,7 +14,7 @@ older release build move to the nightlies; from then on the game offers newer ni
     ./LAS.Recomp-<version>-linux-x86_64.AppImage
 
 Needs: a distribution with glibc 2.35 or newer (Ubuntu 22.04, Debian 12, Fedora 36, Arch, ...), a Vulkan 1.3 driver
-(Mesa RADV / ANV / NVK / Turnip / Asahi Honeykrisp, or NVIDIA's), and on x86-64 a CPU with AVX2 (2013 or newer).
+(Mesa RADV / ANV / NVK / Turnip / Asahi Honeykrisp, or NVIDIA's), and on x86-64 a CPU supporting the x86-64-v2 baseline plus AVX1. AVX2 and FMA3 are not required by this fork.
 On Linux 6.7 or newer the renderer also gets page write tracking (userfaultfd + PAGEMAP_SCAN, as Windows' write watch):
 its vertex cache, and textures re-checked only where the game wrote. Older kernels run without it (the log says
 `[plat] no page write tracking: ...`); `LARECOMP_WRITE_TRACKING=0` turns it off.
@@ -62,7 +62,7 @@ Run `./build/lasrecomp` from the repo root: with `extracted/` in the starting fo
 everything (dev mode) instead of `~/.local/share/lasrecomp`.
 
 `ARCH` picks the target, separately from the OS: the generated code differs per arch (aarch64 runs the guest's
-FP/SIMD as inline asm, like Apple Silicon; x86-64 lowers it to C with `-march=x86-64-v3`, like Windows). `make gen`
+FP/SIMD as inline asm, like Apple Silicon; x86-64 lowers it to C with `-march=x86-64-v3`, using the fork's x86-64-v2 + AVX1 baseline (AVX2/FMA3 are not required). `make gen`
 passes the matching `--simd`. A cross build (`ARCH=aarch64` on an x86-64 machine, `SYSROOT=<arm64 root filesystem>`)
 keeps its own `generated-aarch64/` and `build/aarch64/`. Distributions that name shaderc's library
 `libshaderc_shared.so` need `SHADERC=-lshaderc_shared`.

@@ -1,6 +1,5 @@
 # LAS Recomp AVX1 compatibility fork build.
-# Supported target: Windows x64, MSYS2 UCRT64, Clang + Vulkan (see docs/BUILD-windows.md).
-# The other platform rules retained below are inherited upstream code and are blocked by this fork's platform guard.
+# Supported targets: Windows x64 (MSYS2 UCRT64) and experimental Linux x86-64.
 UNAME := $(shell uname -s)
 comma := ,
 ifneq ($(filter MINGW% MSYS% CYGWIN% Windows_NT,$(UNAME) $(OS)),)
@@ -11,20 +10,21 @@ else
 PLATFORM ?= macos
 endif
 
-# This fork supports only Windows x64, built from the MSYS2 UCRT64 x86_64 environment.
+# Keep the Windows release environment strict without blocking the inherited Linux build.
 WINDOWS_HOST := $(filter MINGW% MSYS% CYGWIN% Windows_NT,$(UNAME) $(OS))
-ifneq ($(PLATFORM),windows)
-$(error This fork supports Windows x64 only; unsupported platform '$(PLATFORM)')
-endif
+ifeq ($(PLATFORM),windows)
 ifeq ($(strip $(WINDOWS_HOST)),)
-$(error Build this fork on Windows x64 using the MSYS2 UCRT64 shell)
+$(error Build the Windows target on Windows x64 using the MSYS2 UCRT64 shell)
 endif
 ifneq ($(MSYSTEM),UCRT64)
-$(error This fork requires the MSYS2 UCRT64 environment; detected MSYSTEM='$(MSYSTEM)')
+$(error The Windows target requires the MSYS2 UCRT64 environment; detected MSYSTEM='$(MSYSTEM)')
 endif
 WINDOWS_ARCH := $(or $(MSYSTEM_CARCH),$(shell uname -m))
 ifneq ($(WINDOWS_ARCH),x86_64)
-$(error This fork requires the MSYS2 UCRT64 x86_64 architecture; detected '$(WINDOWS_ARCH)')
+$(error The Windows target requires the MSYS2 UCRT64 x86_64 architecture; detected '$(WINDOWS_ARCH)')
+endif
+else ifneq ($(PLATFORM),linux)
+$(error This fork supports Windows x64 and experimental Linux x86-64; unsupported platform '$(PLATFORM)')
 endif
 
 # iOS: the same generated code with the moving guest window (DYN_BASE=1 below: an iOS process has 58 GB of address

@@ -1,61 +1,120 @@
 # Building LAS Recomp AVX1 on Windows x64
 
-This guide applies to the Windows x64 build of this compatibility fork. The generated game code targets
-x86-64-v2 + AVX1 and uses a software fallback for FMA operations, so AVX2 and FMA3 are not required.
-The published build is Windows x64 only; other platforms and Windows ARM64 are outside this fork's supported scope.
+This is the only supported source-build target of this fork. Use **Windows 10/11 x64** and the **MSYS2 UCRT64 x86_64** environment. Windows ARM64, Git Bash, Linux and macOS are not supported build environments for this fork.
 
-## One-time setup
-Clone with LF line endings to a short path (deep folders hit Windows' path length limit), e.g.:
+The generated game code targets **x86-64-v2 + AVX1**. AVX2 and FMA3 are not required; FMA operations use a software fallback when the host CPU has no FMA3. The target CPU must still meet the complete x86-64-v2 baseline.
 
-    git clone -c core.autocrlf=false https://github.com/ta955995-cmd/LASRecomp-NoAVX2.git C:\dev\LASRecomp-NoAVX2
+## 1. Clone the repository
 
-(The setup script also sets `core.autocrlf=false`, but files already checked out keep CRLF until they are checked
-out again, and the bash tools break on CRLF.)
+Use a short path and disable automatic CRLF conversion:
 
-Then run in PowerShell from the repo root:
+\`\`\`powershell
+git clone -c core.autocrlf=false https://github.com/ta955995-cmd/LASRecomp-NoAVX2.git C:\dev\LASRecomp-NoAVX2
+cd C:\dev\LASRecomp-NoAVX2
+\`\`\`
 
-    powershell -ExecutionPolicy Bypass -File tools\setup_windows.ps1
+Do not clone the upstream \`peiikai/LASRecomp\` repository for this build guide. The compatibility changes are maintained in this fork.
 
-This installs MSYS2 (UCRT64: clang, lld, make, SDL3, FFmpeg, Vulkan loader + headers, shaderc, Vulkan Memory
-Allocator, validation layers), Python 3.12 for the tools (`tools\venv`: unicorn, capstone, lz4) and the randomizer
-(`third_party\LAS-Randomizer\venv`) and switches the clone to LF line endings.
+## 2. Install the build environment
 
-## Build
-From an MSYS2 UCRT64 shell, or Git Bash with MSYS2 first on PATH:
+Run this in PowerShell from the repository root:
 
-    export PATH="/c/msys64/ucrt64/bin:/c/msys64/usr/bin:$PATH"
-    make gen        # once: recompile the game from extracted/exefs (your own game files; see the start screen)
-    make -j         # -> build/lasrecomp.exe and the game code library build/lasgame.dll
+\`\`\`powershell
+powershell -ExecutionPolicy Bypass -File tools\setup_windows.ps1
+\`\`\`
 
-Without `generated/` only the app is built: the start screen builds the game code itself when you set up the game
-files (as for players), given the generator and the compiler (`make gen-helper`, `tools/fetch_zig.sh`).
-`make runtime-objs` compiles the runtime only (quick check).
+The setup script checks that Windows itself is x64, then installs MSYS2 UCRT64 and the required packages: Clang/LLD, GNU Make, binutils, SDL3, FFmpeg, Vulkan headers/loader, shaderc, Vulkan Memory Allocator, validation layers, NASM, Git and the supporting tools. It also installs CPython 3.12 x64 and prepares the Python environments used by the generator tools.
 
-Run from a shell that has `C:\msys64\ucrt64\bin` on PATH (SDL3, FFmpeg, Vulkan, shaderc DLLs).
+The script requires \`winget\` when MSYS2 or Python 3.12 is not already installed. If it reports that Windows is not x64, stop here: ARM64 is not a supported target.
 
-## Package
-    make deps-windows   # once: the LGPL FFmpeg the zip ships (build/deps-win; MSYS2's own FFmpeg is GPL)
-    make rando-helper   # the seed generator without Python (build/helper/rando-gen)
-    make gen-helper     # the game code generator without Python (build/helper/lasgen)
-    tools/fetch_zig.sh  # the compiler the start screen builds the game code with (build/zig)
-    make dist           # -> build/dist/LAS Recomp-<version>-windows.zip (no game code inside)
+## 3. Open the correct terminal
 
-The zip's `LAS Recomp/` folder holds `lasrecomp.exe` (icon from `docs/icon/icon.ico`, via windres),
-`rando-gen/` and the MSYS2 DLLs. No installer: game files, saves, seeds and settings are kept next to the exe, so
-the folder must be writable (the app says so and quits if it isn't, e.g. under Program Files). A source checkout
-with `extracted/` in the starting folder keeps using that folder instead.
+Open **MSYS2 UCRT64** from the Start menu. Do not use the MSYS, MINGW64 or CLANGARM64 environments.
 
-## Runtime notes
-- Guest window 0x70_0000_0000..0x73_2000_0000 is reserved with VirtualAlloc and committed per region
-  (kernel regions, modules, HLE heap); stray first touches are committed by a vectored exception handler.
-- The x86-64 build uses the portable C implementation for guest FP/SIMD operations.
-- Renderer: Vulkan (runtime/nvn/vulkan) instead of Metal; shaders are translated to GLSL and compiled with
-  shaderc. macOS keeps Metal.
-- Seed switches and "Title screen" reboot the game in place on both (runtime/main.c); the only re-exec left is
-  the startup retry when the guest window is taken, which on Windows starts a new process and exits.
+\`\`\`bash
+cd /c/dev/LASRecomp-NoAVX2
+\`\`\`
 
-## Tests
-- `tools/test_translate.sh`: shader translator fuzz (MSL output unchanged, GLSL compiles and validates).
-- `tools/test_vk_pipelines.sh`: fuzzed shaders through the backend's compile/reflection into real pipelines.
-- `LARECOMP_VK_VALIDATION=1` with `VK_ADD_LAYER_PATH` pointing at `C:\msys64\ucrt64\bin`: Khronos validation layer.
-- Run test windows directly, not under MSYS `timeout` (it stalls the window).
+The UCRT64 terminal supplies the required compiler and DLL paths. The Makefile and dependency scripts reject unsupported MSYS2 architectures/environments rather than silently building for the wrong target.
+
+## 4. Quick development build
+
+To compile the application without producing the self-contained player package:
+
+\`\`\`bash
+make -j"$(nproc)" build/lasrecomp.exe
+\`\`\`
+
+This development executable uses the libraries installed in MSYS2 and should be run from the same UCRT64 environment so those DLLs are available.
+
+To compile only the runtime objects as a quick compiler check:
+
+\`\`\`bash
+make -j"$(nproc)" runtime-objs
+\`\`\`
+
+You do **not** need to run \`make gen\` to build the application or the player ZIP. The start screen builds the game code locally when the player selects their own game files.
+
+## 5. Build the self-contained Windows ZIP
+
+Run these commands from the repository root in the MSYS2 UCRT64 terminal:
+
+\`\`\`bash
+make deps-windows
+tools/fetch_zig.sh
+make rando-helper gen-helper
+make -j"$(nproc)" dist
+\`\`\`
+
+What each step does:
+
+- \`make deps-windows\` builds the LGPL-only FFmpeg libraries bundled with the ZIP. The MSYS2 FFmpeg package is GPL-licensed and is not used in the release package.
+- \`tools/fetch_zig.sh\` downloads and verifies the pinned x86_64-windows Zig compiler.
+- \`make rando-helper gen-helper\` builds the seed generator and game-code generator as standalone Windows helpers.
+- \`make dist\` builds the release executable, prepares the slim Zig runtime, collects the required DLLs, checks that GPL codec libraries and local paths are absent, and creates the ZIP.
+
+The resulting archive is written to:
+
+\`\`\`text
+build/dist/LAS Recomp-<version>-windows.zip
+\`\`\`
+
+The package includes \`lasrecomp.exe\`, the generator helpers, the compiler runtime and the required application DLLs. It does not contain Nintendo game files, extracted files or generated game code. The application folder must be writable because saves, settings, logs and game data are stored beside the executable.
+
+If \`make rando-helper\` or \`make gen-helper\` cannot find \`py -3.12\`, pass the Python 3.12 executable installed by the setup script. Replace \`<user>\` with the Windows account folder:
+
+\`\`\`bash
+make RANDO_PY="/c/Users/<user>/AppData/Local/Programs/Python/Python312/python.exe" rando-helper gen-helper
+\`\`\`
+
+Then run \`make dist\` again.
+
+## 6. Optional: pre-generate game code for local development
+
+This is only for developers who intentionally want the generated C code in their local checkout. It requires the player's own extracted game files in the expected \`extracted/exefs/main\` and \`extracted/exefs/sdk\` folders:
+
+\`\`\`bash
+make gen
+make -j"$(nproc)"
+\`\`\`
+
+Never commit or distribute the extracted files or generated game code.
+
+## Runtime requirements
+
+- Windows 10 or Windows 11, 64-bit x86.
+- CPU with x86-64-v2 and AVX1; AVX2 and FMA3 are optional.
+- GPU and driver supporting Vulkan 1.3.
+- Current NVIDIA/AMD/Intel graphics driver with Vulkan 1.3 support.
+
+The runtime uses Vulkan. A Vulkan 1.3-capable GPU/driver is required to run the application; it is not necessary merely to compile the C/C++ source.
+
+## Tests and diagnostics
+
+The Windows CI workflow compiles the application and runs the Windows-specific regression tests. For manual Vulkan/shader checks, the following scripts are available:
+
+- \`tools/test_translate.sh\` — shader translator fuzzing and GLSL validation.
+- \`tools/test_vk_pipelines.sh\` — shader pipeline compilation/reflection tests.
+- \`LARECOMP_VK_VALIDATION=1\` — enables Vulkan validation-layer logging when the Khronos layer is installed.
+
+Run test windows directly, not under MSYS \`timeout\`; it can stall the application window.

@@ -90,13 +90,15 @@ build/dist/LAS Recomp-<version>-windows.zip
 
 The package includes \`lasrecomp.exe\`, the generator helpers, the compiler runtime and the required application DLLs. It does not contain Nintendo game files, extracted files or generated game code. The application folder must be writable because saves, settings, logs and game data are stored beside the executable.
 
-If \`make rando-helper\` or \`make gen-helper\` cannot find \`py -3.12\`, pass the Python 3.12 executable installed by the setup script. Replace \`<user>\` with the Windows account folder:
+The Makefile automatically detects the CPython 3.12 installation created by tools/setup_windows.ps1, including when the Windows py launcher is not visible inside the MSYS2 shell. It prefers this python.org interpreter because the Windows helper builds require native wheels that are not available for MSYS2's Python.
 
-\`\`\`bash
+If Python 3.12 was installed in a custom location, pass its executable explicitly. Replace <user> with the Windows account folder:
+
+```bash
 make RANDO_PY="/c/Users/<user>/AppData/Local/Programs/Python/Python312/python.exe" rando-helper gen-helper
-\`\`\`
+```
 
-Then run \`make dist\` again.
+Then run make dist again.
 
 ## 6. Optional: pre-generate game code for local development
 

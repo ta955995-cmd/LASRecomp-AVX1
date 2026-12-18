@@ -457,7 +457,15 @@ RANDO_PY  ?= $(firstword $(wildcard build/deps/python/bin/python3.12) python3.12
 export KEYSTONE_LIB ?= $(wildcard $(CURDIR)/build/deps/lib/libkeystone.dylib)
 RANDO_VPY := build/rando-venv/bin/python
 else
-RANDO_PY  ?= py -3.12
+# setup_windows.ps1 installs python.org CPython here. Prefer it: MSYS2's Python lacks
+# the native Windows wheels needed by the helper builds, and the py launcher may not be on PATH.
+RANDO_PY  ?= $(shell \
+  p=; \
+  if [ -n "$LOCALAPPDATA" ]; then p="$(cygpath -u "$LOCALAPPDATA" 2>/dev/null)/Programs/Python/Python312/python.exe"; fi; \
+  if [ -n "$p" ] && [ -x "$p" ]; then printf "'%s'" "$p"; \
+  elif command -v py >/dev/null 2>&1; then printf '%s' 'py -3.12'; \
+  elif command -v python3.12 >/dev/null 2>&1; then command -v python3.12; \
+  else printf '%s' 'py -3.12'; fi)
 RANDO_VPY := build/rando-venv/Scripts/python.exe
 endif
 

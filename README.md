@@ -50,12 +50,12 @@ Other processors may be compatible if they meet the instruction-set requirements
 | Platform | Status |
 |---|---|
 | Windows x64 | **Supported by this fork** |
-| Linux | Not supported by this fork; no build provided |
+| Linux | **Experimental — supported by this fork; testing required** |
 | macOS | Not supported by this fork; no build provided |
 | Android | Not supported by this fork; no build provided |
 | iOS | Not supported by this fork; no build provided |
 
-This fork's published binaries are for **Windows x64 only**. Do not assume that upstream platform support also applies to this fork.
+The Windows x64 build is the validated release. A Linux x86-64 AppImage is also provided experimentally, but it has not yet been fully tested on physical Linux systems. Linux users are encouraged to test it and report compatibility issues. macOS, Android and iOS builds are not provided by this fork.
 
 ## Installation
 

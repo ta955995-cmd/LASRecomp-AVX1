@@ -47,14 +47,14 @@ make -j"$(nproc)" build/lasrecomp.exe
 
 This development executable uses the libraries installed in MSYS2 and should be run from the same UCRT64 environment so those DLLs are available.
 
-To run a source build with your own game files, prepare the generator and the compiler used by the start screen before launching:
+To run a source build with your own game files, use the development target:
 
 ```bash
-tools/fetch_zig.sh
-make gen-helper rando-helper
+make dev
+./build/lasrecomp.exe
 ```
 
-These helpers are built for the current Windows x64 host. You still do not need to run `make gen`: game-code generation is started by the launcher from the player's own selected files.
+`make dev` builds the standalone game-code generator, fetches the pinned Zig compiler, and stages `lasgen/` beside the executable in `build/`. This is important: the launcher resolves its game-code builder and compiler relative to the executable, just as it does in the release ZIP. Running `./build/lasrecomp.exe` directly after only compiling the application can therefore show a missing-builder message. Use `make dev` instead. You still do not need to run `make gen`: game-code generation starts in the launcher from the player's own selected files.
 
 To compile only the runtime objects as a quick compiler check:
 

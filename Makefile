@@ -483,6 +483,14 @@ gen-helper: build/rando-venv/.ok build/rando-venv/.gen-ok
 	$(if $(filter windows,$(PLATFORM)),$(RANDO_VPY) tools/pe_no_cfg.py build/helper/lasgen/lasgen.exe)
 	@du -sh build/helper/lasgen
 
+# Prepare a runnable source-build layout. The launcher resolves lasgen/ and zig/ beside its executable,
+# just like the release ZIP; the raw build/helper/ location is only an intermediate build directory.
+dev: $(EXE) gen-helper
+	tools/fetch_zig.sh
+	mkdir -p build/lasgen
+	cp -R build/helper/lasgen/. build/lasgen/
+	@echo "Development build ready: run ./build/lasrecomp.exe (game-code builder staged beside it)."
+
 build/rando-venv/.gen-ok: build/rando-venv/.ok
 	$(RANDO_VPY) -m pip install -q capstone==5.0.9 unicorn==2.1.4 lz4==4.4.5
 	touch $@
@@ -504,7 +512,7 @@ appimages:
 smoketest:
 	tools/linux/smoketest.sh
 
-.PHONY: dmg all gen gen-helper gen-objs runtime-objs deps deps-windows app dist rando-helper appimage appimages smoketest
+.PHONY: dmg all gen gen-helper gen-objs runtime-objs deps deps-windows app dist rando-helper dev appimage appimages smoketest
 
 build/test_shaders: tools/test_shaders.m runtime/nvn/maxwell/translate.c runtime/nvn/maxwell/shader.h
 	clang -O1 -fobjc-arc -framework Metal -framework Foundation -o $@ tools/test_shaders.m runtime/nvn/maxwell/translate.c

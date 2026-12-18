@@ -81,7 +81,7 @@ The fork retains the original LAS Recomp project as its foundation. For upstream
 
 The supported source-build target of this fork is **Windows x64 only**. Use the repository's `main` branch and follow the [Windows x64 build guide](docs/BUILD-windows.md). The guide installs the required MSYS2 UCRT64 toolchain and Python environment.
 
-For a quick development compile, run `make -j"$(nproc)" build/lasrecomp.exe` from the MSYS2 UCRT64 terminal. To create the self-contained Windows ZIP distributed to players, follow the complete packaging sequence in the guide (`make deps-windows`, the helper builds, `tools/fetch_zig.sh` and `make dist`).
+For a development build that is ready to test **Building from Code**, run `make dev` from the MSYS2 UCRT64 terminal, then launch `./build/lasrecomp.exe`. This stages the game-code generator beside the executable so the launcher can find it. To create the self-contained Windows ZIP distributed to players, follow the complete packaging sequence in the guide (`make deps-windows`, the helper builds, `tools/fetch_zig.sh` and `make dist`).
 
 The release package contains the application and the tools needed to compile game code on the player's computer. It does not contain game files or generated game code. Do not run `make gen` unless you intentionally want to generate code from your own extracted game files for a local development build.
 

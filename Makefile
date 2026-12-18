@@ -459,10 +459,9 @@ RANDO_VPY := build/rando-venv/bin/python
 else
 # setup_windows.ps1 installs python.org CPython here. Prefer it: MSYS2's Python lacks
 # the native Windows wheels needed by the helper builds, and the py launcher may not be on PATH.
+WINDOWS_PY312 := $(shell cygpath -u "$(LOCALAPPDATA)" 2>/dev/null)/Programs/Python/Python312/python.exe
 RANDO_PY  ?= $(shell \
-  p=; \
-  if [ -n "$LOCALAPPDATA" ]; then p="$(cygpath -u "$LOCALAPPDATA" 2>/dev/null)/Programs/Python/Python312/python.exe"; fi; \
-  if [ -n "$p" ] && [ -x "$p" ]; then printf "'%s'" "$p"; \
+  if test -x "$(WINDOWS_PY312)"; then printf "'%s'" "$(WINDOWS_PY312)"; \
   elif command -v py >/dev/null 2>&1; then printf '%s' 'py -3.12'; \
   elif command -v python3.12 >/dev/null 2>&1; then command -v python3.12; \
   else printf '%s' 'py -3.12'; fi)

@@ -35,13 +35,13 @@ Get the latest Windows build from the **[Releases page](https://github.com/ta955
 
 ### Tested hardware
 
-The published `v0.6.3-avx1` Windows release was successfully compiled and tested on:
+The published `v0.6.4-avx1` Windows release was successfully compiled and tested on:
 
 - **CPU:** Intel Xeon E3-1230 v2 (Ivy Bridge)
 - **GPU:** NVIDIA GeForce GTX 1650 4 GB
 - **RAM:** 16 GB DDR3
 - **OS:** Windows 11 x64
-<img width="1920" height="1080" alt="{7DB35E68-E3D1-4587-B5EC-DBBD163B94AF}" src="https://github.com/user-attachments/assets/602c3547-8a22-4d2e-9c9f-de616bfdb2c3" />
+<img width="1920" height="1080" alt="{418F1E93-858F-4609-AA8F-B11D461069FB}" src="https://github.com/user-attachments/assets/b3066244-1d06-4633-8fad-b22820c7480d" />
 
 Other processors may be compatible if they meet the instruction-set requirements above, but they have not necessarily been tested. Performance will vary depending on the CPU and GPU.
 

@@ -41,7 +41,7 @@ The published `v0.6.4-avx1` Windows release was successfully compiled and tested
 - **GPU:** NVIDIA GeForce GTX 1650 4 GB
 - **RAM:** 16 GB DDR3
 - **OS:** Windows 11 x64
-<img width="1920" height="1080" alt="{418F1E93-858F-4609-AA8F-B11D461069FB}" src="https://github.com/user-attachments/assets/b3066244-1d06-4633-8fad-b22820c7480d" />
+<img width="1920" height="1080" alt="{F26FF89F-887F-4FB2-902B-1690A4F69F8E}" src="https://github.com/user-attachments/assets/901a00fb-c4ad-4a99-ab2f-a26163fa1790" />
 
 Other processors may be compatible if they meet the instruction-set requirements above, but they have not necessarily been tested. Performance will vary depending on the CPU and GPU.
 

@@ -79,7 +79,7 @@ The fork retains the original LAS Recomp project as its foundation. For upstream
 
 ## Credits and acknowledgments
 
-This fork is based on **[Peikai's LASRecomp](https://github.com/peiikai/LASRecomp)**. Credit and thanks go to Peikai for creating and maintaining the original project, which makes this compatibility fork possible.
+This fork is based on **[LASRecomp](https://github.com/peiikai/LASRecomp)**, created and maintained by **[@peiikai](https://github.com/peiikai)**. Credit and thanks go to Peikai for the original project, which makes this compatibility fork possible.
 
 This repository is an independent fork. The AVX1 compatibility work and its maintenance are specific to this fork.
 

@@ -13,7 +13,7 @@ This fork focuses on the Windows desktop release. Android and iOS builds are not
 - Checks for AVX support at startup and reports a clear error on unsupported CPUs.
 - Keeps the upstream game's Windows/Vulkan runtime and features.
 
-The AVX1 compatibility path was developed and validated on an **Intel Xeon E3-1230 v2 (Ivy Bridge)** with a **GeForce GTX 1650** under Windows 11. The Beta 6.4 port has been rebased and is awaiting a fresh packaged-build test.
+The AVX1 compatibility path was previously validated on an **Intel Xeon E3-1230 v2 (Ivy Bridge)** with a **GeForce GTX 1650** under Windows 11. The Beta 6.4 update has been ported; its new Windows package still requires build and runtime validation.
 
 ## System requirements
 
@@ -51,8 +51,8 @@ This repository does not provide instructions for obtaining copyrighted game fil
 ## Compatibility and testing status
 
 - **Validated:** Windows 11 x64 on an Intel Xeon E3-1230 v2 (Ivy Bridge, AVX1, no AVX2/FMA3) with a GeForce GTX 1650.
-- **Previously validated:** the earlier Windows package was extracted and launched directly from lasrecomp.exe.
-- **Beta 6.4 update:** source compatibility changes have been ported; the new Windows distribution still needs a build and runtime validation.
+- **Previously validated:** the earlier Windows ZIP was extracted and launched directly from lasrecomp.exe.
+- **Beta 6.4 update:** the updated source still needs a fresh package build and runtime validation.
 - **Not tested or released by this fork:** Android, iOS/iPadOS, macOS and Linux.
 - **Not guaranteed:** every CPU, GPU, driver, Windows installation or game-file dump. Performance depends on the complete system and graphics driver.
 

@@ -447,13 +447,13 @@ bool plat_cli_write(const char *s, size_t n) { return cli_write(s, n, g_log_path
 bool plat_cli_tty(void) { return g_cli_isatty && g_log_path[0]; }
 
 #if defined(__x86_64__)
-// The recompiled game code is built for x86-64-v3 (Makefile GENARCH: AVX2, FMA, BMI2): say so instead of crashing
+// The recompiled game code is built for x86-64-v2 + AVX (Makefile GENARCH). Check AVX here to give a clear error
 // with an illegal instruction on an older CPU. Without a terminal also in a message box, as on Windows: the log line
 // alone looks like the app never started.
 static void require_cpu(void) {
     __builtin_cpu_init();
-    if (__builtin_cpu_supports("avx2") && __builtin_cpu_supports("fma") && __builtin_cpu_supports("bmi2")) return;
-    static const char msg[] = "LAS Recomp needs a CPU with AVX2 (Intel Haswell / 2013 or newer, AMD Excavator / Zen or "
+    if (__builtin_cpu_supports("avx")) return;
+    static const char msg[] = "LAS Recomp needs a CPU with AVX (Intel Sandy Bridge / 2011 or newer, AMD Bulldozer / 2011 or "
                               "newer).";
     fprintf(stderr, "FATAL: %s\n", msg);
     if (g_log_path[0]) SDL_ShowSimpleMessageBox(SDL_MESSAGEBOX_ERROR, "LAS Recomp", msg, NULL);

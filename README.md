@@ -3,7 +3,7 @@
 > [!IMPORTANT]
 > **This project was made almost exclusively with AI.** Nearly all of the code, tooling, reverse engineering and
 > documentation in this repository was written by and will be maintained by an AI (Anthropic's Claude, through Claude Code),
-> directed, tested and reviewed by a human. As a huge fan of this game, I made this for myself.
+> directed, tested and reviewed by a human. As a longtime fan of the game, I created this as a personal project.
 > If you don't agree with the use of AI or don't trust code written by AI, that is your right. You may simply ignore this project and its code. 
 > As with anything on the internet, you run the code at your own discretion.
 > The AVX1 compatibility changes specific to this fork were developed with assistance from **ChatGPT (OpenAI)**. The human maintainer directed, tested and reviewed these changes.
@@ -11,7 +11,7 @@
 
 A community-maintained compatibility fork of [LASRecomp](https://github.com/peiikai/LASRecomp), the native static recompilation project for **The Legend of Zelda: Link's Awakening (Nintendo Switch, 2019)**.
 
-This fork adapts the Windows x64 build to use an **x86-64-v2 + AVX1** instruction baseline. **AVX2 and FMA3 are not required**; newer processors that support those extensions remain compatible. The goal is to make the project usable on older x86-64 hardware while preserving the original game's recompilation approach.
+This fork adapts the Windows x64 build to use an **x86-64-v2 + AVX1** instruction baseline. **AVX2 and FMA3 are not required**; newer processors that support those extensions remain compatible. The goal is to bring the project to older x86-64 hardware while preserving the original recompilation approach.
 
 > **This is an independent fork, not an official release of the upstream LAS Recomp project.**
 
@@ -43,7 +43,7 @@ The published `v0.6.4-avx1` Windows release was successfully compiled and tested
 - **OS:** Windows 11 x64
 <img width="1920" height="1080" alt="{F26FF89F-887F-4FB2-902B-1690A4F69F8E}" src="https://github.com/user-attachments/assets/901a00fb-c4ad-4a99-ab2f-a26163fa1790" />
 
-Other processors may be compatible if they meet the instruction-set requirements above, but they have not necessarily been tested. Performance will vary depending on the CPU and GPU.
+Other processors that meet the instruction-set requirements may also work, although they have not necessarily been tested. Performance will vary depending on the CPU and GPU.
 
 ## Supported platforms
 
@@ -62,9 +62,9 @@ The Windows x64 build is the validated release. A Linux x86-64 AppImage is also 
 1. Download the ZIP archive from the [latest release](https://github.com/ta955995-cmd/LASRecomp-NoAVX2/releases/latest).
 2. Extract all files into a folder.
 3. Run `lasrecomp.exe`.
-4. Follow the on-screen instructions and provide your own legally obtained game files.
+4. Follow the on-screen instructions and supply legally obtained game files.
 
-**No game files are included.** You must provide your own legally obtained, extracted copy of *The Legend of Zelda: Link's Awakening* for Nintendo Switch. The upstream project supports game versions **1.0.0, 1.0.1 and 1.1.0**. The setup process performs the game-code recompilation locally.
+**No game files are included.** You must supply an extracted, legally obtained copy of *The Legend of Zelda: Link's Awakening* for Nintendo Switch. The upstream project supports game versions **1.0.0, 1.0.1 and 1.1.0**. The setup process performs the game-code recompilation locally.
 
 ## About this fork
 
@@ -79,7 +79,7 @@ The fork retains the original LAS Recomp project as its foundation. For upstream
 
 ## Credits and acknowledgments
 
-This fork is based on **[LASRecomp](https://github.com/peiikai/LASRecomp)**, created and maintained by **[@peiikai](https://github.com/peiikai)**. Credit and thanks go to Peikai for the original project, which makes this compatibility fork possible.
+This project builds on **[LASRecomp](https://github.com/peiikai/LASRecomp)**, created and maintained by **[@peiikai](https://github.com/peiikai)**. We gratefully acknowledge Peikai's original work, which makes this compatibility fork possible.
 
 This repository is an independent fork. The AVX1 compatibility work and its maintenance are specific to this fork.
 
@@ -89,13 +89,13 @@ The supported source-build target of this fork is **Windows x64 only**. Use the 
 
 For a development build that is ready to test **Building from Code**, run `make dev` from the MSYS2 UCRT64 terminal, then launch `./build/lasrecomp.exe`. This stages the game-code generator beside the executable so the launcher can find it. To create the self-contained Windows ZIP distributed to players, follow the complete packaging sequence in the guide (`make deps-windows`, the helper builds, `tools/fetch_zig.sh` and `make dist`).
 
-The release package contains the application and the tools needed to compile game code on the player's computer. It does not contain game files or generated game code. Do not run `make gen` unless you intentionally want to generate code from your own extracted game files for a local development build.
+The release package contains the application and the tools required to compile game code locally. It does not contain game files or generated game code. Do not run `make gen` unless you intentionally want to generate code from your own extracted game files for a local development build.
 
 ## Legal
 
 LAS Recomp is a fan project. It is not affiliated with, endorsed by or sponsored by Nintendo. *The Legend of Zelda*
 and *Link's Awakening* are trademarks of Nintendo. No game files, game code, assets or fonts are included - not in
-this repository and not in release builds. You must provide your own legally obtained copy of the game files to play.
+this repository and not in release builds. You must supply your own legally obtained game files to play.
 
 ## License
 

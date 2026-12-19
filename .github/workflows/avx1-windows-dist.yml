@@ -1,0 +1,97 @@
+name: AVX1 Windows distribution
+
+on:
+  push:
+    branches:
+      - feature/ivy-bridge-avx1-no-avx2-v0.6.4
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: avx1-windows-dist-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  windows-dist:
+    name: Windows x64 AVX1 distribution
+    runs-on: windows-2022
+    defaults:
+      run:
+        shell: msys2 {0}
+    steps:
+      - name: Keep LF line endings
+        shell: pwsh
+        run: git config --global core.autocrlf false
+
+      - name: Checkout updated AVX1 branch
+        uses: actions/checkout@v4
+
+      - name: Python 3.12 for packaging helpers
+        uses: actions/setup-python@v5
+        id: py
+        with:
+          python-version: '3.12'
+
+      - name: MSYS2 UCRT64 toolchain
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: UCRT64
+          location: C:\\ci-msys2
+          update: true
+          install: make git curl tar xz diffutils zip unzip
+          pacboy: clang:p lld:p binutils:p sdl3:p vulkan-devel:p shaderc:p spirv-tools:p pkgconf:p vulkan-memory-allocator:p nasm:p
+
+      - name: Restore LGPL FFmpeg dependency cache
+        id: deps
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            build/deps-win
+            !build/deps-win/src
+          key: deps-${{ runner.os }}-${{ hashFiles('tools/build_deps_windows.sh') }}
+
+      - name: Build LGPL FFmpeg dependencies
+        run: make deps-windows
+
+      - name: Save LGPL FFmpeg dependency cache
+        if: steps.deps.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            build/deps-win
+            !build/deps-win/src
+          key: ${{ steps.deps.outputs.cache-primary-key }}
+
+      - name: Build standalone generator helpers
+        run: |
+          PY=$(cygpath -u '${{ steps.py.outputs.python-path }}')
+          make rando-helper RANDO_PY="$PY" && make gen-helper RANDO_PY="$PY"
+
+      - name: Fetch Zig compiler for end users
+        run: tools/fetch_zig.sh
+
+      - name: Build and package Windows distribution
+        run: make -j"$(nproc)" dist
+
+      - name: Add third-party notices
+        run: |
+          PY=$(cygpath -u '${{ steps.py.outputs.python-path }}')
+          "$PY" tools/notices.py package build/dist/*.zip
+
+      - name: Verify package contains no game files or generated game code
+        run: |
+          D="build/dist/LAS Recomp"
+          bad=$(find "$D" -type d \( -name extracted -o -name 'generated*' -o -name exefs -o -name romfs \);
+                find "$D" -name '*.c' ! -path '*/zig/lib/*' ! -path '*/gamelib-src/gamelib_entry.c'; find "$D" -name 'lasgame*')
+          [ -z "$bad" ] || { echo "::error::must not ship: $bad"; exit 1; }
+          ls -lah build/dist
+
+      - name: Upload AVX1 Windows ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: LASRecomp-AVX1-Beta-6.4-Windows
+          path: build/dist/*.zip
+          if-no-files-found: error
+          compression-level: 0

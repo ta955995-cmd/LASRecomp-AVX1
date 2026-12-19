@@ -108,7 +108,3 @@ The Windows release package includes a `THIRD-PARTY-NOTICES.txt` file containing
 ## Disclaimer
 
 This is an independent, community-maintained compatibility fork. It is not affiliated with or endorsed by Nintendo or the original LAS Recomp maintainers. *The Legend of Zelda* is a trademark of Nintendo. You are responsible for obtaining and using your own game files legally.
-
-
-> [!WARNING]
-> **Branch status:** the AVX1 compatibility changes described here are included in `main`. The separate `linux-experimental` branch is experimental and is not part of the supported Windows x64 build.

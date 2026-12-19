@@ -77,6 +77,12 @@ The main compatibility changes focus on removing the Windows build's dependency 
 
 The fork retains the original LAS Recomp project as its foundation. For upstream project information, features, credits and development, visit [peiikai/LASRecomp](https://github.com/peiikai/LASRecomp).
 
+## Credits and acknowledgments
+
+This fork is based on **[Peikai's LASRecomp](https://github.com/peiikai/LASRecomp)**. Credit and thanks go to Peikai for creating and maintaining the original project, which makes this compatibility fork possible.
+
+This repository is an independent fork. The AVX1 compatibility work and its maintenance are specific to this fork.
+
 ## Building from source
 
 The supported source-build target of this fork is **Windows x64 only**. Use the repository's `main` branch and follow the [Windows x64 build guide](docs/BUILD-windows.md). The guide installs the required MSYS2 UCRT64 toolchain and Python environment.

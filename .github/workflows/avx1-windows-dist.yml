@@ -3,7 +3,7 @@ name: AVX1 Windows distribution
 on:
   push:
     branches:
-      - feature/ivy-bridge-avx1-no-avx2-v0.6.4
+      - feature/ivy-bridge-avx1-no-avx2
   workflow_dispatch:
 
 permissions:
